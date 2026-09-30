@@ -1,20 +1,126 @@
 
 from core.commands import process_command
 from core.ai import ask_ai
+from core.memory import load_memory, add_message
+from core.profile import load_profile
+from whisper.voice_input import VoiceInput
+import unicodedata
+from voice.voice import VoiceOutput
+
+
+memory = load_memory()
+profile = load_profile()
+
+voice = None
+voice_output = None
+input_mode = "keyboard"
 
 print("Salut! Sunt ORION.")
+print("Mod tastatura activ.")
+print("Scrie /voice pentru a comuta la microfon.")
+print("Scrie exit pentru a iesi.\n")
+
 
 while True:
-    user_input = input("Tu: ").strip()
+    try:
+        # Alegem sursa de input
+        if input_mode == "keyboard":
+            user_input = input("Tu: ").strip()
 
-    if user_input.lower() in ["exit", "bye", "/bye"]:
-        print("ORION: La revedere!")
+        else:
+            user_input = voice.listen().strip()
+            print("Tu (voce):", user_input)
+
+        if not user_input:
+            continue
+
+        normalized_input = "".join(
+            c for c in unicodedata.normalize("NFD", user_input.lower().strip())
+             if unicodedata.category(c) != "Mn"
+)
+
+        # Iesire
+        if normalized_input in ["exit", "bye", "/bye"]:
+            print("ORION: La revedere!")
+            break
+
+        # Comutare tastatura -> microfon
+        if normalized_input == "/voice":
+            if voice is None:
+                print("ORION: Se incarca sistemul vocal...")
+                voice = VoiceInput()
+
+            if voice_output is None:
+                print("ORION: Se incarca vocea...")
+                voice_output = VoiceOutput()
+
+            input_mode = "voice"
+            print("ORION: Modul microfon activ.")
+            continue
+
+               # Comutare microfon -> tastatura
+        keyboard_commands = [
+            "mod tastatura",
+            "modul tastatura",
+            "treci la tastatura",
+            "tastatura",
+            "opreste microfonul",
+            "opreste ascultarea",
+            "gata cu vocea",
+            "revino la tastatura",
+            "revenim la tastatura",
+        ]
+
+        if normalized_input in keyboard_commands or (
+            "microfon" in normalized_input
+            and ("opreste" in normalized_input or "preste" in normalized_input)
+):
+            input_mode = "keyboard"
+            print("ORION: Modul tastatura activ.")
+            continue
+
+        # Procesare comenzi locale
+        response = process_command(user_input)
+
+        if response is not None:
+            print("ORION:", response)
+
+            if input_mode == "voice" and voice_output is not None:
+                voice_output.speak(str(response))
+
+            memory = add_message(memory, "user", user_input)
+            memory = add_message(
+                memory,
+                "assistant",
+                str(response)
+            )
+
+        else:
+            memory = add_message(memory, "user", user_input)
+
+            print("ORION: ", end="", flush=True)
+
+            answer_parts = []
+
+            for chunk in ask_ai(
+                user_input,
+                memory[:-1],
+                profile
+            ):
+                print(chunk, end="", flush=True)
+                answer_parts.append(chunk)
+
+            print()
+
+            full_response = "".join(answer_parts)
+            if input_mode == "voice" and voice_output is not None:
+                voice_output.speak(full_response)
+            memory = add_message(
+                memory,
+                "assistant",
+                full_response
+            )
+
+    except KeyboardInterrupt:
+        print("\nORION: Program oprit.")
         break
-
-    response = process_command(user_input)
-
-    if response is not None:
-        print("ORION:", response)
-    else:
-        response = ask_ai(user_input)
-        print("ORION:", response)

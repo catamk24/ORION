@@ -2,3 +2,9 @@
 __pycache__/
 *.pyc
 .env
+
+# ORION generated voice output
+voice/orion_response.wav
+
+# Local voice models
+voice/models/
