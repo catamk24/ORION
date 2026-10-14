@@ -1,0 +1,23 @@
+# ORION roadmap
+
+This is a flexible direction, without a fixed final goal or end date.
+
+## Completed baseline
+
+- [x] V0.1 — documented as delivered; about 8–10 hours. Terminal core, local commands, Ollama handoff, and error handling.
+- [x] V0.2 — documented as functionally complete; about 16 hours. Gemma 3 4B through Ollama, streaming, persistent memory/profile, calculator, Whisper input, Piper output, and keyboard/voice switching.
+- [x] V0.3.1 — Web Search: explicit search commands, up to five result snippets and links, using DuckDuckGo HTML without an API key or added package. Static inspection completed; live search still needs to be tested in the project environment.
+
+## Next planned step
+
+No next version is fixed yet. Possible V0.3 capabilities discussed in the earlier V0.2 documentation include weather, news, current information, and additional external tools. Choose and scope the next feature before implementation.
+
+## Longer-term directions (unordered, optional)
+
+- Extend the tool system and introduce routing when useful.
+- Consider an agent system when concrete workflows justify it.
+- Improve memory and personalization incrementally.
+- Explore multimodal interaction and, much later, physical-world interfaces if useful and feasible.
+- Reassess local models and components as technology and hardware change.
+
+These are possibilities, not commitments or claims about existing features. Reorder, revise, or drop them as the project evolves.

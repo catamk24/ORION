@@ -8,3 +8,15 @@ voice/orion_response.wav
 
 # Local voice models
 voice/models/
+
+# Local user data
+memory.json
+profile.json
+
+# Generated documentation PDFs
+Documentatie/ORION_v0.1_documentatie.pdf
+Documentatie/ORION_v0.1_rezumat.pdf
+Documentatie/ORION_v0.2_documentatie.pdf
+Documentatie/ORION_v0.2_rezumat.pdf
+Documentatie/ORION_v0.3_documentatie.pdf
+Documentatie/ORION_v0.3_rezumat.pdf

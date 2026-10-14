@@ -1,4 +1,3 @@
-
 from core.commands import process_command
 from core.ai import ask_ai
 from core.memory import load_memory, add_message
@@ -6,7 +5,7 @@ from core.profile import load_profile
 from whisper.voice_input import VoiceInput
 import unicodedata
 from voice.voice import VoiceOutput
-
+from core.debug import debug_print
 
 memory = load_memory()
 profile = load_profile()
@@ -79,11 +78,24 @@ while True:
             print("ORION: Modul tastatura activ.")
             continue
 
-        # Procesare comenzi locale
-        response = process_command(user_input)
+                # Procesare comenzi locale, cu streaming opțional
+        streamed_parts = []
 
+        def display_chunk(chunk):
+            print(chunk, end="", flush=True)
+            streamed_parts.append(chunk)
+
+        print("ORION: ", end="", flush=True)
+
+        response = process_command(
+            user_input,
+            on_chunk=display_chunk
+        )
         if response is not None:
-            print("ORION:", response)
+            if streamed_parts:
+                print()
+            else:
+                print(response)
 
             if input_mode == "voice" and voice_output is not None:
                 voice_output.speak(str(response))
@@ -98,13 +110,19 @@ while True:
         else:
             memory = add_message(memory, "user", user_input)
 
-            print("ORION: ", end="", flush=True)
-
             answer_parts = []
+
+            debug_print("\n[DEBUG Memory] Mesaje trimise către AI:")
+
+            for msg in memory[:-1][-8:]:
+                debug_print(
+                    f"[{msg['role']}] "
+                    f"{msg['content'][:150]!r}"
+                )
 
             for chunk in ask_ai(
                 user_input,
-                memory[:-1],
+                memory[:-1][-8:],
                 profile
             ):
                 print(chunk, end="", flush=True)
@@ -113,13 +131,16 @@ while True:
             print()
 
             full_response = "".join(answer_parts)
+
             if input_mode == "voice" and voice_output is not None:
                 voice_output.speak(full_response)
+
             memory = add_message(
                 memory,
                 "assistant",
                 full_response
             )
+
 
     except KeyboardInterrupt:
         print("\nORION: Program oprit.")

@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 
@@ -37,7 +36,7 @@ def add_message(memory, role, content):
     })
 
     # Păstrăm ultimele 40 de mesaje
-    memory = memory[-40:]
+    memory = memory[-200:]
 
     save_memory(memory)
 
