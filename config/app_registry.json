@@ -1,0 +1,17 @@
+
+{
+  "notepad": {
+    "aliases": ["notepad", "notes", "blocnotes"],
+    "executable": "notepad.exe",
+    "process": "notepad.exe",
+    "protected": false
+  },
+  "calculator": {
+    "aliases": ["calculator", "calc", "calcule", "calculatorul"],
+    "executable": "calc.exe",
+    "process": "CalculatorApp.exe",
+    "window_title": "Calculator",
+    "allow_background_launch": true,
+    "protected": false
+  }
+}

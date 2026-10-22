@@ -7,6 +7,7 @@ This is a flexible direction, without a fixed final goal or end date.
 - [x] V0.1 — documented as delivered; about 8–10 hours. Terminal core, local commands, Ollama handoff, and error handling.
 - [x] V0.2 — documented as functionally complete; about 16 hours. Gemma 3 4B through Ollama, streaming, persistent memory/profile, calculator, Whisper input, Piper output, and keyboard/voice switching.
 - [x] V0.3.1 — Web Search: explicit search commands, up to five result snippets and links, using DuckDuckGo HTML without an API key or added package. Static inspection completed; live search still needs to be tested in the project environment.
+- [x] V0.4.1 — App Control: configurable application registry, Romanian names and aliases, Windows app launch/check/normal close, duplicate prevention, UWP window handling, protected-process checks, and local command integration. Automated tests passed; the user confirmed the principal Notepad and Calculator flows on the project system.
 
 ## Next planned step
 

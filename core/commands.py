@@ -10,7 +10,10 @@ import requests
 from core.weather import get_weather
 import unicodedata
 from core.project_state import load_project_state
-
+from core.app_control import (
+    open_app, close_app, check_app_running, find_app,
+    normalize_app_name,
+)
 
 # Operatii matematice permise
 OPERATORS = {
@@ -164,6 +167,74 @@ def split_multiple_requests(user_input):
         if part.strip(" ,.!?")
     ]
 
+def process_app_command(command):
+    """Identifică și execută comenzile App Control."""
+
+    command = normalize_app_name(command).strip(" .!?¿")
+
+    # Capabilitățile executorului sunt fapte locale, independente de istoricul AI.
+    # Numele concrete necunoscute rămân refuzate de executor.
+    capability_action = r"(?:deschizi|inchizi|pornesti|opresti|lansezi|verifici|controlezi)"
+    capability_question = (
+        r"poti\s+sa\s+" + capability_action
+        + r"(?:(?:\s*,\s*|\s+si\s+)(?:sa\s+)?" + capability_action + r")*"
+        + r"\s+(?:aplicatii|aplicatiile|programe|programele)"
+        + r"(?:\s+windows)?"
+        + r"(?:\s+pe\s+(?:calculatorul|computerul|pc-ul)(?:\s+meu)?)?"
+    )
+    if re.fullmatch(capability_question, command):
+        return (
+            "Da. Pot deschide aplicațiile configurate în registrul local, "
+            "verifica dacă rulează și solicita închiderea lor normală. "
+            "Respect dialogurile de salvare și aplicațiile protejate. "
+            "Nu execut comenzi shell arbitrare. "
+            "Aceasta este o explicație a capabilităților; nu am executat nicio acțiune."
+        )
+
+    politeness = r"(?:(?:te rog|poti sa|as vrea sa)\s+)?"
+    target = r"(?:aplicatia\s+)?(.+?)"
+
+    # Deschidere aplicație
+    match = re.fullmatch(
+        politeness + r"(?:deschide(?:-mi)?|deschizi|deschideti|"
+        r"porneste(?:-mi)?|pornesti|lanseaza|lansezi|open|launch)\s+" + target,
+        command
+    )
+
+    if match:
+        app_name = match.group(1).strip()
+        result = open_app(app_name)
+        return result["message"]
+
+    # Închidere aplicație
+    match = re.fullmatch(
+        politeness + r"(?:inchide(?:-mi)?|inchizi|inchideti|"
+        r"opreste|opresti|close|quit)\s+" + target,
+        command
+    )
+
+    if match:
+        app_name = match.group(1).strip()
+        result = close_app(app_name)
+        return result["message"]
+
+    # Verificare aplicație
+    match = re.fullmatch(
+        r"(?:ruleaza|este deschisa|este pornita|is running|is open)\s+" + target,
+        command
+    )
+
+    if match:
+        app_name = match.group(1).strip()
+
+        if find_app(app_name) is None:
+            return f"Aplicația '{app_name}' nu este configurată."
+
+        return check_app_running(app_name)["message"]
+
+    return None
+
+
 def process_command(user_input, on_chunk=None):
     requests_list = split_multiple_requests(user_input)
 
@@ -192,7 +263,12 @@ def process_command(user_input, on_chunk=None):
     command = (
         requests_list[0] if requests_list else user_input
     ).lower().strip()
-       
+
+    app_response = process_app_command(command)
+
+    if app_response is not None:
+        return app_response
+
     project_response = answer_project_question(user_input)
 
     if project_response is not None:
