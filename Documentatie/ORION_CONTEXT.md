@@ -4,7 +4,7 @@
 
 Persistent project context for work with Codex. This file separates inspected repository state, historically reported results, plans, and long-term vision.
 
-## V0.2 baseline — inspected statically on 2026-10-08
+## Earlier V0.2 baseline — inspected statically on 2026-10-08
 
 - Repository location: `E:\ORION`; current branch observed: `main`; working tree was clean at inspection.
 - Runtime: Python 3.11.9 is recorded in the V0.2 documentation; this session did not verify the installed interpreter.
@@ -18,6 +18,21 @@ Persistent project context for work with Codex. This file separates inspected re
 - Local assets include `voice/models/` and `models/`; large model files and their exact runtime configuration were not validated.
 
 This is static inspection, not an execution test. The repository contains V0.1 and V0.2 PDF documentation. The V0.2 documents report successful tests for commands, calculator, persistence, AI context, Whisper, Piper, the full voice loop, and switching back to keyboard. Those historical results are reported, not rerun here. The docs also report high voice latency (roughly 30–60 seconds of processing plus 10–15 seconds for synthesis in a final test).
+
+## Current V0.4.2 implementation — inspected and tested on 2026-10-22
+
+- Repository location: `D:\ORION`; the inspected branch was `main` and the working tree was clean before V0.4.2 changes.
+- `main.py` delegates local requests to `core/commands.py`; unrecognized requests continue to the existing AI path. There is no separate Tool Router module.
+- App Control remains in `core/app_control.py`, with its registry in `config/app_registry.json`.
+- Web Search and news search are implemented in `core/web_search.py`; weather requests are implemented in `core/weather.py` and dispatched from `core/commands.py`.
+- V0.4.2 File Control in `core/file_control.py` supports directory listing, recursive name search, UTF-8 text reading/appending, new file/directory creation, text replacement with confirmation, file/directory copy, move and rename, plus confirmed deletion. Text operations are capped at 1 MB by default.
+- `config/file_access.json` accepts multiple absolute roots and initially allows only `D:\ORION\date_utilizator`. It also configures recursive entry/byte limits, confirmation expiry (120 seconds by default), and whether permanent deletion is enabled (false by default).
+- Mutations validate sources and destinations separately, reject `..`, links/reparse points and ambiguous relative paths, and block mutations inside the ORION repository except its dedicated `date_utilizator` data directory. Copy/move destinations must not already exist.
+- Delete previews show the canonical target and recursive file/subdirectory counts. The executor requires a matching single-use phrase with a random code; authorization expires and is invalidated if the target snapshot changes. Normal deletion requests the Windows Recycle Bin and has no permanent-delete fallback. Permanent deletion has a separate phrase and is blocked unless `allow_permanent_delete` is explicitly enabled.
+- `Documentatie/FILE_CONTROL_TESTE_MANUALE.md` lists verified Romanian commands, expected responses, startup and test commands. Opening folders in Explorer is not implemented. Manual verification of Windows Recycle Bin behavior and voice transcription of exact confirmation phrases remains outstanding.
+- The full automated unittest suite ran on 2026-10-22: 70 tests passed out of 71 discovered, and 1 symlink-creation test was skipped because the environment did not permit creating a symlink. Reparse-point refusal is covered through simulated reparse points. Web Search/weather compatibility tests use mocked providers; live network behavior was not tested.
+
+This describes inspected code and the test run above, not a live user workflow. Path checks reduce traversal and reparse-point exposure; they do not provide an operating-system handle-based guarantee against a hostile concurrent filesystem change.
 
 ## Architecture direction
 

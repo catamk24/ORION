@@ -2,6 +2,26 @@
 
 Records completed work. Plans belong in `ROADMAP.md`.
 
+## 2026-10-22 — V0.4.2 File Control mutation support
+
+- Extended `core/file_control.py` with new file/folder creation, UTF-8 text append, confirmed text replacement, copy, move, rename, and confirmed deletion. Existing listing, filename search, and text reading remain available.
+- Added configurable recursion limits, 120-second single-use confirmation records, fresh snapshots before authorized replacement/deletion, and protected repository paths. Existing destinations are rejected for create/copy/move/rename.
+- Normal deletion requests the Windows Recycle Bin. Failure does not fall back to permanent deletion. Permanent deletion requires `allow_permanent_delete: true` and its own exact confirmation; the setting remains false in the checked-in config.
+- Added executor-level confirmation routing. Short acknowledgements do not authorize; `nu`, `anulează`, `renunță`, or `refuz` cancel pending confirmations.
+- Added automated API and command coverage for files and folders, changes after preview, expiration, replay, recursive limits, partial copy cleanup, conflicts, path restrictions, and App Control/Web Search/weather compatibility.
+- Full unittest suite: 70 passed out of 71 discovered, 1 symlink-creation test skipped because the environment disallowed creating symlinks. Reparse-point checks use simulated Windows reparse points. Provider tests are mocked.
+- Added `Documentatie/FILE_CONTROL_TESTE_MANUALE.md` with tested phrases, PowerShell startup/test commands, expected responses, and the confirmation sequence. Manual Windows Recycle Bin and voice-confirmation behavior has not been exercised.
+- No dependencies were installed and no commit was created.
+
+## 2026-10-22 — V0.4.2 File Control initial read-only base
+
+- Added `core/file_control.py` for directory listing, recursive filename/folder-name search, and UTF-8 text reading capped at 1 MB.
+- Added `config/file_access.json` with support for multiple absolute allowed directories and the initial root `D:\ORION\date_utilizator`. The directory was created explicitly for this configuration.
+- Access is deny-by-default. Resolved paths must remain within an allowed root; `..` escapes and symbolic-link/reparse-point paths are refused. Search does not descend into reparse points.
+- Added Romanian command dispatch through the existing `core/commands.py`; App Control, Web Search, and weather routes remain covered by integration tests.
+- Added `tests/test_file_control.py` and `tests/test_commands_file_control.py`. The full unittest suite ran: 47 passed out of 48 discovered, 1 skipped because symlink creation was unavailable. Reparse-point rejection used a simulated reparse point; provider compatibility tests were mocked.
+- No create, modify, copy, move, rename, overwrite, or delete operation was added. No commit was created.
+
 ## 2026-10-22 — Deterministic App Control capability answer
 
 - The recognized general capability questions now receive a factual local answer rather than falling through to Gemma. The answer explains registry limits, normal closure and save dialogs, and explicitly states that no action was executed.

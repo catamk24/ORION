@@ -1,12 +1,13 @@
 {
     "project_name": "ORION",
-    "current_version": "V0.4.1",
-    "version_status": "completed",
+    "current_version": "V0.4.2",
+    "version_status": "implemented_pending_manual_validation",
     "objectives": [
         "Căutare web",
         "Vreme",
         "Știri și informații actuale",
         "Delimitarea surselor și a costurilor",
-        "Controlul aplicațiilor configurate în Windows"
+        "Controlul aplicațiilor configurate în Windows",
+        "File Control: listare, căutare, citire și administrare sigură a fișierelor în directoare autorizate"
     ]
 }

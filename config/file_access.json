@@ -1,0 +1,10 @@
+{
+  "allowed_directories": [
+    "D:\\ORION\\date_utilizator"
+  ],
+  "max_recursive_entries": 1000,
+  "max_recursive_bytes": 50000000,
+  "max_text_bytes": 1000000,
+  "confirmation_ttl_seconds": 120,
+  "allow_permanent_delete": false
+}

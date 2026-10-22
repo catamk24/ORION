@@ -14,6 +14,7 @@ from core.app_control import (
     open_app, close_app, check_app_running, find_app,
     normalize_app_name,
 )
+from core.file_control import process_file_command
 
 # Operatii matematice permise
 OPERATORS = {
@@ -260,14 +261,17 @@ def process_command(user_input, on_chunk=None):
         return "\n\n".join(responses) if responses else None
 
     # Dacă splitterul nu a returnat nimic, folosim cererea originală.
-    command = (
-        requests_list[0] if requests_list else user_input
-    ).lower().strip()
+    original_command = requests_list[0] if requests_list else user_input
+    command = original_command.lower().strip()
 
     app_response = process_app_command(command)
 
     if app_response is not None:
         return app_response
+
+    file_response = process_file_command(original_command)
+    if file_response is not None:
+        return file_response
 
     project_response = answer_project_question(user_input)
 
