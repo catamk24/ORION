@@ -45,3 +45,6 @@ Set-Location D:\ORION
 - Verificare manuală Windows: tastatură, voce, streaming, prompt de aprobare, Ollama live, aplicații înregistrate, rădăcinile File Control și deschiderea vault-ului Markdown în Obsidian.
 
 Testele nu au fost adăugate sau executate în această sesiune. Gemma 3 poate să nu emită tool calls; suportul trebuie verificat pentru versiunea Ollama și modelul instalat. Dacă nu emite, textul conversațional trebuie să continue, iar ORION nu trebuie să simuleze o acțiune.
+
+
+Not?: aceast? list? descrie verific?ri istorice V0.5. Pentru memoria V0.6 folose?te `V060_TESTE_MANUALE.md`; nu mai a?tepta persisten?? curent? ?n `memory.json`.

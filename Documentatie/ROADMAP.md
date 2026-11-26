@@ -12,7 +12,7 @@ This is a flexible direction, without a fixed final goal or end date.
 
 ## Current status
 
-V0.5 is selected as the next development stage. The implementation is recorded as pending runtime/manual validation; ORION was not started for this work. Existing weather and Web Search/news routes remain in `core/commands.py` and still require their normal provider checks.
+V0.5 is present in the implementation snapshot; its runtime/manual validation status is recorded below. V0.6 is now a finishing and cleanup release. OpenJarvis integration is explicitly out of scope.
 
 ## V0.5 — Core Foundation
 
@@ -22,17 +22,20 @@ V0.5 is selected as the next development stage. The implementation is recorded a
 - [x] V0.5.3 — Memory Interface: JSON conversation store remains compatible; explicit profile facts are mirrored to a dedicated Markdown vault that Obsidian can open.
 - [x] V0.5.4 — Agent Orchestrator: sequential multi-turn tool loop with five-turn limit, provider stream preservation, and per-call permission checks.
 
-All V0.5 entries above describe code present in the implementation snapshot. On 2026-11-21, OpenJarvis upstream was installed in an isolated D: workspace with its desktop and speech extras; ORION gained an optional OpenJarvis HTTP streaming adapter while retaining Ollama as its existing default. New voice work adds silence-ended utterances and concurrent sentence speech. Obsidian now receives future conversation transcripts and remains ORION's durable Markdown memory. These changes are implemented but pending manual validation. No inference service was active and no model was downloaded in this session.
+All V0.5 entries above describe implementation recorded in the repository; runtime validation remains separate.
 
-## V0.6 — OpenJarvis bridge and voice-first interaction (pending manual validation)
+## V0.6 - Finishing, code cleanup, and Obsidian memory
 
-- [x] Isolated OpenJarvis source/runtime and runtime data on D:; launcher binds its API to loopback.
-- [x] Optional ORION OpenJarvis provider configuration and OpenAI-compatible SSE/tool-call adapter; existing Ollama configuration remains the default.
-- [x] Voice activity capture ends after a short silence; generated ORION sentences can be spoken while the model continues generating.
-- [x] New conversation turns append to daily Obsidian Markdown transcripts; explicit facts remain in `Memories/` and both folders are searched.
-- [x] Narrow Spotify search command opens a title search and reports that the user must select the result; actual playback is not implemented or verified.
-- [ ] Manual microphone, Piper, Obsidian, Spotify URI and end-to-end streaming checks.
-- [ ] Start/configure a local inference server and select an available model before using the optional OpenJarvis bridge.
+- [x] Keep the project modular; reduce duplication in the memory/profile layer without combining the project into one Python file.
+- [x] Remove the ORION OpenJarvis provider bridge and example configuration from this release; Ollama remains the configured backend.
+- [x] Save each user and ORION message automatically to categorized daily Markdown notes in the Obsidian vault.
+- [x] Load recent conversation context, search memory notes, and store explicit facts/profile data from Obsidian.
+- [x] Import existing `memory.json` and `profile.json` once on first vault initialization; retain both files untouched as backups and do not use them afterward.
+- [x] Import the current 200-message history and 4-field profile into the vault once; preserve the JSON files and create the import marker.
+- [ ] Manually validate new categorized transcript writes, recent-context loading, memory search, and profile updates inside a full ORION session.
+- [ ] Manually validate existing voice/Piper and Spotify search flows; Spotify playback remains unimplemented.
+
+Categories are assigned by lightweight Romanian keyword rules with ordinary conversation as the fallback. A user may move or edit a note in Obsidian if the automatic category is inaccurate.
 
 ## Longer-term directions (unordered, optional)
 

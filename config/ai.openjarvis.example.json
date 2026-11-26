@@ -1,9 +1,0 @@
-{
-  "provider": "openjarvis",
-  "model": "gemma3:4b",
-  "host": "http://127.0.0.1:8000",
-  "connect_timeout_seconds": 3,
-  "read_timeout_seconds": 120,
-  "temperature": 0.7,
-  "options": { "num_predict": 512 }
-}

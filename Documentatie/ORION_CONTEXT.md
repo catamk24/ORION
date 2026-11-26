@@ -67,3 +67,11 @@ Label facts by evidence and date. Do not present plans or historical test report
 - Python syntax parsing succeeded for the modified/new modules and `git diff --check` reported no whitespace errors.
 - A live network search was not run. Provider availability, HTML parsing against current results, and end-to-end behavior remain unverified.
 - This integration relies on a third-party HTML page, which can change or throttle requests.
+
+
+## V0.6 - Current implementation snapshot (2026-11-26; runtime validation pending)
+
+- V0.6 is a finishing release. ORION's OpenJarvis provider adapter and sample configuration were removed; Ollama remains configured. The separate OpenJarvis installation outside the ORION repository was not changed.
+- `core/memory_interface.py` stores all new user/assistant messages in daily categorized Markdown notes, reads recent context from those notes, searches the complete Markdown vault, stores explicit facts in `Memories/`, and stores the profile in `Personal/Profile.md`.
+- The one-time importer was run against current data: 200 legacy messages and a 4-field profile are in the vault, and `.orion-legacy-imported` prevents future reads. Both JSON originals remain untouched and `memory.json` remains protected in File Control.
+- Categories are assigned with Romanian keyword rules; misclassified daily notes can be moved in Obsidian. The migration action was executed and the vault reports 200 recent messages and four profile fields. Static syntax/config checks passed; ORION itself and new-turn end-to-end behavior were not manually validated.

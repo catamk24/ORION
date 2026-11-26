@@ -1,5 +1,15 @@
 # Changelog ORION
 
+## 2026-11-26 - V0.6 memory and cleanup (runtime validation pending)
+
+- Replaced ongoing JSON conversation/profile persistence with the configured Obsidian vault. Each exchange is archived as Markdown and the recent-context window is reconstructed from those notes.
+- Added daily notes and category indexes for simple conversations, projects, and personal life; classification uses keyword rules and can be corrected in Obsidian.
+- Ran the one-time importer against the current project data: 200 conversation messages and a 4-field profile were copied into the vault. The originals remain as backups; the marker prevents subsequent reads.
+- Removed the ORION OpenJarvis backend adapter and sample configuration from V0.6. Ollama remains the configured provider.
+- Reduced and simplified the memory/profile modules while keeping responsibilities separated.
+- Static syntax/config inspection only; ORION was not launched and automated/manual tests were not run.
+
+
 ## 2026-11-21 — OpenJarvis bridge, voice flow, and Obsidian transcripts (pending manual validation)
 
 - Installed OpenJarvis from the official source in an isolated workspace on D:, including desktop and speech extras; placed configuration, runtime data, and caches on D:. Added a loopback-only server launcher.

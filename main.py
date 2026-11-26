@@ -5,8 +5,7 @@ from core.profile import load_profile
 from whisper.voice_input import VoiceInput
 import unicodedata
 import re
-from voice.voice import VoiceOutput
-from voice.voice import SentenceSpeaker
+from voice.voice import SentenceSpeaker, VoiceOutput
 from core.debug import debug_print
 from core.permission_system import PermissionRequest
 import json

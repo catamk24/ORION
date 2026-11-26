@@ -4,6 +4,7 @@
 **Versiune:** V0.5.0–V0.5.4  
 **Stare:** implementată în cod, în așteptarea validării runtime și manuale  
 **Ultima actualizare:** 21 noiembrie 2026
+**Not? de versiune:** document istoric V0.5; stocarea JSON descris? aici a fost ?nlocuit? ?n V0.6 de memoria principal? Obsidian.
 
 ## 1. Scop
 

@@ -1,39 +1,28 @@
-from core.memory_interface import (
-    MEMORY_FILE,
-    load_conversation_memory,
-    save_conversation_memory,
-)
+"""Obsidian-backed conversation memory with a bounded in-process context window."""
+from core.memory_interface import get_memory, load_conversation_memory
+from core.debug import debug_print
+
+_current_category = "conversations"
 
 
 def load_memory():
-    """Încarcă istoricul conversației din fișier."""
-    return load_conversation_memory()
-
-
-def save_memory(memory):
-    """Salvează istoricul conversației în fișier."""
-    save_conversation_memory(memory)
+    global _current_category
+    messages = load_conversation_memory()
+    latest_user = next((item for item in reversed(messages) if item.get("role") == "user"), None)
+    if latest_user:
+        _current_category = get_memory().categorize(latest_user.get("content", ""))
+    return messages[-200:]
 
 
 def add_message(memory, role, content):
-    """Adaugă un mesaj și salvează istoricul."""
-    memory.append({
-        "role": role,
-        "content": content
-    })
-
-    # Keep the same existing retention window (200 messages).
+    global _current_category
+    if role == "user":
+        _current_category = get_memory().categorize(content)
+    item = {"role": role, "content": content}
+    memory.append(item)
     memory = memory[-200:]
-
-    save_memory(memory)
-
     try:
-        from core.memory_interface import get_long_term_memory
-
-        get_long_term_memory().append_conversation(role, content)
+        get_memory().append_conversation(role, content, _current_category)
     except (OSError, ValueError) as error:
-        from core.debug import debug_print
-
-        debug_print(f"[MEMORY] Obsidian transcript append failed: {type(error).__name__}")
-
+        debug_print(f"[MEMORY] Obsidian persistence failed: {type(error).__name__}: {error}")
     return memory

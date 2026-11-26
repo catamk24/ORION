@@ -307,15 +307,6 @@ def _create_ollama(config: dict[str, Any]) -> AIBackend:
 register_backend("ollama", _create_ollama)
 
 
-def _create_openjarvis(config: dict[str, Any]) -> AIBackend:
-    from core.openjarvis_backend import create_openjarvis_backend
-
-    return create_openjarvis_backend(config)
-
-
-register_backend("openjarvis", _create_openjarvis)
-
-
 def create_backend(config: dict[str, Any]) -> AIBackend:
     """Create a configured provider without exposing it to application code."""
     provider = config.get("provider", "ollama")

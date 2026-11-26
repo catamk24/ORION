@@ -1,35 +1,16 @@
-import json
-from pathlib import Path
-
-PROFILE_FILE = Path(__file__).resolve().parent.parent / "profile.json"
+"""User profile stored as a readable note in the Obsidian vault."""
+from core.memory_interface import get_memory
 
 
 def load_profile():
-    """Încarcă profilul personal al utilizatorului."""
-    if not PROFILE_FILE.exists():
-        return {}
-
-    try:
-        with open(PROFILE_FILE, "r", encoding="utf-8") as file:
-            profile = json.load(file)
-
-        if isinstance(profile, dict):
-            return profile
-
-        return {}
-
-    except (json.JSONDecodeError, OSError):
-        return {}
+    return get_memory().load_profile()
 
 
 def save_profile(profile):
-    """Salvează profilul personal."""
-    with open(PROFILE_FILE, "w", encoding="utf-8") as file:
-        json.dump(profile, file, ensure_ascii=False, indent=4)
+    get_memory().save_profile(profile)
 
 
 def update_profile(profile, key, value):
-    """Adaugă sau actualizează o informație confirmată."""
     profile[key] = value
     save_profile(profile)
     return profile

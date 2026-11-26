@@ -90,3 +90,14 @@ Record accepted project choices here. Keep proposals in the context or roadmap u
 - **Decizie:** Instalăm upstream OpenJarvis izolat pe D: și îl conectăm prin adaptorul provider ORION. Configurația Ollama existentă rămâne implicită până când un serviciu local de inferență și un model sunt confirmate. Transcripturile viitoare și faptele salvate explicit se scriu în vault-ul Obsidian dedicat de pe D:; `memory.json` rămâne cache-ul compatibil de context.
 - **Rațiune:** ORION își păstrează identitatea și executarea uneltelor cu protecțiile existente. Markdown-ul rămâne lizibil și controlat local.
 - **Compromis:** Transcripturile sunt plaintext; căutarea este lexicală, cu limite. Bridge-ul OpenJarvis nu poate răspunde până nu există motorul local. Latența capturii/transcrierii/TTS nu a fost măsurată.
+
+
+## D-013 - Obsidian is the primary permanent memory
+
+- **Status:** Accepted and implemented in V0.6; runtime validation pending.
+- **Decision:** Store all new user and ORION conversation messages in categorized daily Markdown notes. Store explicit facts under `Memories/` and the structured profile in `Personal/Profile.md`. Load recent context and search from the vault.
+- **Migration:** On first vault initialization, import legacy `memory.json` messages and `profile.json` once. Keep the originals untouched as backups; after a vault marker is written, the application no longer reads or writes either file.
+- **Tradeoff:** Automatic categories use simple keyword rules and can be corrected by moving notes in Obsidian. Search is lexical and bounded, not semantic.
+- **Effect:** Obsidian is the sole ongoing conversation/profile memory store; no Obsidian plugin or API is required.
+
+- **Superseded in V0.6:** the optional ORION OpenJarvis adapter/configuration and JSON-backed conversation/profile persistence were removed from the active application. The external isolated OpenJarvis install is unchanged.
