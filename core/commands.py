@@ -91,7 +91,17 @@ def save_user_fact(user_input):
     profile = load_profile()
     update_profile(profile, key, value)
 
-    return f"Am salvat în profil: {key} = {value}"
+    try:
+        from core.memory_interface import remember_explicit_fact
+
+        remember_explicit_fact(key, value)
+    except (OSError, ValueError) as error:
+        return (
+            f"Am salvat în profil: {key} = {value}. "
+            f"Memoria Obsidian nu a putut fi actualizată ({type(error).__name__})."
+        )
+
+    return f"Am salvat în profil și în memoria locală ORION: {key} = {value}"
 
 def answer_project_question(command):
     """Răspunde direct la întrebări despre starea oficială a proiectului."""
@@ -263,6 +273,31 @@ def process_command(user_input, on_chunk=None):
     # Dacă splitterul nu a returnat nimic, folosim cererea originală.
     original_command = requests_list[0] if requests_list else user_input
     command = original_command.lower().strip()
+
+    spotify_command = "".join(
+        char for char in unicodedata.normalize("NFD", command)
+        if unicodedata.category(char) != "Mn"
+    )
+    spotify_command = re.sub(r"[^\w\s]", " ", spotify_command)
+    spotify_command = " ".join(spotify_command.split())
+    spotify_match = re.fullmatch(
+        r"(?:orion\s+)?(?:te rog\s+)?(?:deschide\s+spotify\s+si\s+)?"
+        r"(?:porneste|pune|cauta)\s+(?:melodia|piesa|muzica)\s+(.+)",
+        spotify_command,
+    )
+    # Also accept the common imperative phrasing from the requested example.
+    if not spotify_match:
+        spotify_match = re.fullmatch(
+            r"(?:orion\s+)?deschide\s+spotify\s+si\s+"
+            r"(?:porneste|pune|cauta)\s+(?:melodia|piesa|muzica)\s+(.+)",
+            spotify_command,
+        )
+    if spotify_match:
+        from core.spotify_control import search_track
+        track = spotify_match.group(1).strip()
+        if on_chunk is not None:
+            on_chunk(f"Am înțeles. Caut «{track}» în Spotify.\n")
+        return search_track(track)
 
     app_response = process_app_command(command)
 

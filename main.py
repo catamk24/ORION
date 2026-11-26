@@ -1,11 +1,15 @@
 from core.commands import process_command
-from core.ai import ask_ai
+from core.agent_orchestrator import run_agent
 from core.memory import load_memory, add_message
 from core.profile import load_profile
 from whisper.voice_input import VoiceInput
 import unicodedata
+import re
 from voice.voice import VoiceOutput
+from voice.voice import SentenceSpeaker
 from core.debug import debug_print
+from core.permission_system import PermissionRequest
+import json
 
 memory = load_memory()
 profile = load_profile()
@@ -13,6 +17,20 @@ profile = load_profile()
 voice = None
 voice_output = None
 input_mode = "keyboard"
+
+
+def approve_agent_action(request: PermissionRequest) -> bool:
+    """Require an explicit one-time terminal approval for agent side effects."""
+    if input_mode == "voice":
+        print("ORION: Pentru siguranță, confirmă această acțiune în modul tastatură.")
+        return False
+    print("\nORION solicită aprobarea pentru o acțiune:")
+    print(f"Unealtă: {request.tool_name}")
+    print(f"Motiv: {request.reason}")
+    print("Argumente:", json.dumps(request.arguments, ensure_ascii=False))
+    print("Aprobarea se aplică numai acestei acțiuni.")
+    answer = input("Aprobi? Scrie exact da sau nu: ").strip().casefold()
+    return answer == "da"
 
 print("Salut! Sunt ORION.")
 print("Mod tastatura activ.")
@@ -36,7 +54,9 @@ while True:
         normalized_input = "".join(
             c for c in unicodedata.normalize("NFD", user_input.lower().strip())
              if unicodedata.category(c) != "Mn"
-)
+        )
+        normalized_input = re.sub(r"[,.;:!?]+", " ", normalized_input)
+        normalized_input = " ".join(normalized_input.split())
 
         # Iesire
         if normalized_input in ["exit", "bye", "/bye"]:
@@ -60,6 +80,8 @@ while True:
                # Comutare microfon -> tastatura
         keyboard_commands = [
             "mod tastatura",
+            "mold tastatura",
+            "moldul tastatura",
             "modul tastatura",
             "treci la tastatura",
             "tastatura",
@@ -106,11 +128,17 @@ while True:
                 "assistant",
                 str(response)
             )
+            profile = load_profile()
 
         else:
             memory = add_message(memory, "user", user_input)
 
             answer_parts = []
+            sentence_speaker = (
+                SentenceSpeaker(voice_output)
+                if input_mode == "voice" and voice_output is not None
+                else None
+            )
 
             debug_print("\n[DEBUG Memory] Mesaje trimise către AI:")
 
@@ -120,20 +148,23 @@ while True:
                     f"{msg['content'][:150]!r}"
                 )
 
-            for chunk in ask_ai(
+            for chunk in run_agent(
                 user_input,
                 memory[:-1][-8:],
-                profile
+                profile,
+                approval_callback=approve_agent_action,
             ):
                 print(chunk, end="", flush=True)
                 answer_parts.append(chunk)
+                if sentence_speaker is not None:
+                    sentence_speaker.feed(chunk)
 
             print()
 
             full_response = "".join(answer_parts)
 
-            if input_mode == "voice" and voice_output is not None:
-                voice_output.speak(full_response)
+            if sentence_speaker is not None:
+                sentence_speaker.finish()
 
             memory = add_message(
                 memory,

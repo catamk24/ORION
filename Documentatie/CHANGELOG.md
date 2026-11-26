@@ -1,6 +1,48 @@
 # Changelog ORION
 
+## 2026-11-21 — OpenJarvis bridge, voice flow, and Obsidian transcripts (pending manual validation)
+
+- Installed OpenJarvis from the official source in an isolated workspace on D:, including desktop and speech extras; placed configuration, runtime data, and caches on D:. Added a loopback-only server launcher.
+- Added an optional OpenJarvis SSE chat/tool-call backend and example ORION config. The current Ollama config remains the default.
+- Reworked microphone capture around voice activity and short silence cutoff; added background sentence-by-sentence Piper synthesis during response streaming.
+- Appended new conversation turns to daily notes in the existing Obsidian vault. Legacy `memory.json` remains intact as the rolling context cache.
+- Added exact Spotify search phrase handling. It opens a Spotify URI search and asks the user to choose a result; it does not claim playback began.
+- Static implementation only: no microphone, Spotify, Obsidian UI, OpenJarvis server, local inference model, or end-to-end conversation was runtime-verified. See `voice/VOICE_TESTE_MANUALE.md`.
+
+## 2026-11-21 — Initialize Obsidian memory vault
+
+- Created the configured empty vault at `D:\ORION\date_utilizator\ORION_Obsidian_Memory` with an `ORION-Memory-README.md` note explaining its use.
+- No conversation history or personal data was moved into the vault.
+
+## 2026-11-21 — V0.5 Core Foundation documentation
+
+- Added `Documentatie/ORION_V0.5_Core_Foundation.md` describing the ORION-owned architecture, OpenJarvis mapping, AI backend, tools and permissions, Obsidian memory, voice interaction, usage, and pending validation.
+- Documentation-only change; ORION was not started and automated tests were not run.
+
+## 2026-11-21 — Diagnostic backend errors and resilient voice command dispatch
+
+- Backend HTTP rejection details are now preserved and shown in the user-facing response instead of the generic communication error.
+- Voice command normalization ignores common punctuation and recognizes the transcription variants `mold tastatura` and `moldul tastatura`.
+- Validation: code was inspected statically; ORION and the local Ollama endpoint were not run from this session, and automated tests were not run.
+## 2026-11-21 — Aliniere V0.5 la primitivele OpenJarvis și extindere input vocal
+
+- Confirmată separarea nativă ORION inspirată de OpenJarvis: backend AI, agent, unelte și memorie au interfețe distincte; OpenJarvis nu este dependență runtime.
+- Cererile AI caută acum note relevante în vault-ul Markdown configurat și le includ ca context neautoritativ. Doar informațiile salvate explicit intră în memoria pe termen lung; istoricul JSON existent rămâne neschimbat.
+- Înregistrarea vocală implicită a crescut de la 5 la 30 de secunde, cu validare pentru intervalul 1–120 secunde și fără pachete noi.
+- App Control, File Control, confirmările existente, modelul Ollama și streaming-ul rămân pe fluxurile actuale.
+- Validare: ORION nu a fost pornit; nu s-au rulat teste automate sau verificări runtime.
+
 Records completed work. Plans belong in `ROADMAP.md`.
+
+## 2026-11-20 — V0.5 Core Foundation implementation
+
+- Added ORION-owned `AIBackend`/`OllamaBackend` contracts and `config/ai.json`. The existing streaming `ask_ai` signature remains available to the terminal and Web Search summary path; Ollama model/host/options are configurable without adding packages.
+- Added a structured tool registry and guarded executor. Default tools adapt the existing calculator, project state, weather, Web Search, App Control and File Control functions; replace/delete remain on their existing exact-confirmation path.
+- Added a fail-closed permission manager. Read-only tools are allowlisted; agent-initiated app/file writes require a fresh one-time terminal approval; arbitrary shell and Python tools are not provided and are explicitly denied.
+- Added a sequential, five-turn ORION agent loop. It consumes Ollama structured tool calls when the configured model returns them and continues normal streamed text otherwise; no model was downloaded or changed.
+- Added JSON conversation-memory and Obsidian-compatible Markdown memory interfaces. Only explicitly saved `memoreaza key = value` facts are written to the configured D: vault; conversation history/profile JSON remain in place.
+- Preserved App Control and File Control modules and their existing direct command paths. No OpenJarvis package, plugin, or new Python dependency was added.
+- Validation status: source-only implementation; ORION was not launched, automated tests were not run, no live Ollama/Obsidian/Windows behavior was checked, and no migration was performed.
 
 ## 2026-10-22 — V0.4.2 File Control mutation support
 

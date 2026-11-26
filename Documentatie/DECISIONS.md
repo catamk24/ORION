@@ -46,3 +46,47 @@ Record accepted project choices here. Keep proposals in the context or roadmap u
 - **Rationale:** The user requested file administration while retaining direct control over overwrites and deletion.
 - **Tradeoff:** Confirmation state exists only in the running process and is lost on restart. The Windows Recycle Bin path is used for normal deletion; if it fails, deletion is blocked. Permanent deletion has a separate stronger phrase and is disabled unless explicitly enabled in config.
 - **Effect:** “Da”, “okay”, “bine”, and other short responses cannot authorize a pending operation; explicit refusal or cancellation clears pending authorizations.
+
+## D-007 — ORION owns its cognitive and security architecture
+
+- **Status:** Accepted; V0.5 implementation pending validation
+- **Decision:** ORION owns identity, decision logic, tool registry, permission policy, memory interfaces, and orchestration. OpenJarvis may later provide an optional adapter or infrastructure component, but it is not ORION's core and is not a required dependency.
+- **Rationale:** Preserve ORION's independent evolution and avoid coupling user data or authorization to an external framework.
+- **Effect:** Provider/tool/agent interfaces belong to ORION. Existing App Control and File Control remain in place.
+
+## D-008 — Keep the existing Ollama chat contract at the application boundary
+
+- **Status:** Accepted; V0.5 implementation pending validation
+- **Decision:** Keep the public `ask_ai(user_input, memory=None, profile=None)` generator behavior and move HTTP/NDJSON details behind `AIBackend` and `OllamaBackend`. Configure Ollama and model selection in `config/ai.json`.
+- **Rationale:** Preserve terminal, web-summary, and voice callers while making provider replacement an adapter concern.
+- **Tradeoff:** The initial configured provider remains Ollama. A later asynchronous provider such as OpenJarvis's engine API will need a dedicated bridge; it must not leak into `main.py` or the dispatcher.
+- **Effect:** No package was added and the existing model/configuration remains the default.
+
+## D-009 — Agent tools are allowlisted and approval-gated
+
+- **Status:** Accepted; V0.5 implementation pending validation
+- **Decision:** Agent actions run through ORION's schema registry, argument validation, permission policy, and executor. Read-only tools can run automatically when explicitly listed. Side effects require one-time approval. Shell and arbitrary Python execution are always denied. Tool calls run sequentially.
+- **Rationale:** A model request is not authorization, and parallel execution complicates review and file safety.
+- **Effect:** App Control still uses its local registry; File Control still enforces its configured roots and exact confirmation paths. Replace/delete are not exposed as autonomous tools.
+
+## D-010 — Use Obsidian-compatible Markdown for explicitly saved long-term facts
+
+- **Status:** Accepted; V0.5 implementation pending validation
+- **Decision:** Keep conversation history in the existing `memory.json` format and mirror only facts explicitly saved with `memoreaza key = value` into Markdown under `D:\ORION\date_utilizator\ORION_Obsidian_Memory`.
+- **Rationale:** Obsidian is already installed on D:, Markdown is portable, and explicit saving avoids automatic retention of unconfirmed conversation content.
+- **Tradeoff:** Initial retrieval is bounded keyword search, not semantic/vector search. The dedicated vault folder is created on first saved fact; the installed Obsidian application folder is not used as a vault.
+- **Effect:** Existing profile and conversation persistence remain compatible; no migration or model-derived auto-memory is performed.
+
+## D-011 — Adaptăm primitivele OpenJarvis în arhitectura ORION
+
+- **Status:** Acceptat; fundație V0.5 în curs de validare
+- **Decizie:** ORION folosește ca reper separarea dintre Engine, Agent, Tools și Memory din OpenJarvis, implementate în module ORION. Identitatea, politica de permisiuni, memoria și orchestrarea rămân controlate de ORION. Nu se adaugă OpenJarvis ca dependență runtime.
+- **Rationale:** Păstrăm avantajul unei arhitecturi modulare fără a transfera nucleul cognitiv sau datele utilizatorului către un framework extern.
+- **Efect:** Ollama rămâne în spatele `AIBackend`; `AgentOrchestrator`, `ToolExecutor` și `ObsidianMarkdownMemory` comunică prin interfețele ORION. Notele Obsidian salvate explicit pot fi recuperate în context. Primitivele Learning/traces sunt amânate până când există o cerință concretă.
+
+## D-012 — OpenJarvis opțional și Obsidian ca memorie durabilă
+
+- **Status:** Acceptat; implementare în așteptarea validării manuale (2026-11-21)
+- **Decizie:** Instalăm upstream OpenJarvis izolat pe D: și îl conectăm prin adaptorul provider ORION. Configurația Ollama existentă rămâne implicită până când un serviciu local de inferență și un model sunt confirmate. Transcripturile viitoare și faptele salvate explicit se scriu în vault-ul Obsidian dedicat de pe D:; `memory.json` rămâne cache-ul compatibil de context.
+- **Rațiune:** ORION își păstrează identitatea și executarea uneltelor cu protecțiile existente. Markdown-ul rămâne lizibil și controlat local.
+- **Compromis:** Transcripturile sunt plaintext; căutarea este lexicală, cu limite. Bridge-ul OpenJarvis nu poate răspunde până nu există motorul local. Latența capturii/transcrierii/TTS nu a fost măsurată.

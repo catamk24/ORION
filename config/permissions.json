@@ -1,0 +1,18 @@
+{
+  "read_only_tools": [
+    "calculator_calculate",
+    "project_state_get",
+    "weather_get",
+    "web_search",
+    "app_status",
+    "file_list",
+    "file_search",
+    "file_read",
+    "memory_search"
+  ],
+  "always_deny": [
+    "shell.exec",
+    "python.exec",
+    "system.command"
+  ]
+}

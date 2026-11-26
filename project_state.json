@@ -1,13 +1,16 @@
 {
     "project_name": "ORION",
-    "current_version": "V0.4.2",
-    "version_status": "implemented_pending_manual_validation",
+    "current_version": "V0.6.0",
+    "version_status": "implemented_pending_validation",
     "objectives": [
-        "Căutare web",
-        "Vreme",
-        "Știri și informații actuale",
-        "Delimitarea surselor și a costurilor",
-        "Controlul aplicațiilor configurate în Windows",
-        "File Control: listare, căutare, citire și administrare sigură a fișierelor în directoare autorizate"
+        "V0.5.0: AIBackend ORION cu implementare Ollama și streaming compatibil",
+        "V0.5.1: registru și execuție structurată pentru uneltele ORION existente",
+        "V0.5.2: autorizare fail-closed și aprobare per acțiune pentru uneltele cu efecte",
+        "V0.5.3: interfață de memorie cu istoric JSON păstrat și memorie Markdown pentru Obsidian",
+        "V0.5.4: orchestrare secvențială multi-turn cu limite și apeluri de unelte allowlisted",
+        "Păstrarea App Control și File Control cu limitele și confirmările existente",
+        "V0.6.0: bridge opțional OpenJarvis, streaming TTS pe propoziții, captură vocală cu oprire la liniște și transcripturi noi în vault-ul Obsidian",
+        "Comanda Spotify caută piesa și cere selectarea rezultatului; redarea automată și verificarea runtime rămân incomplete",
+        "Păstrarea căutării web, vremii, profilului, comenzilor locale și interacțiunii vocale"
     ]
 }

@@ -51,6 +51,15 @@ ORION is a personal generalist AI inspired by JARVIS, FRIDAY, and EDITH. The dir
 
 Label facts by evidence and date. Do not present plans or historical test reports as newly verified results.
 
+## V0.5 Core Foundation — static implementation snapshot, 2026-11-20
+
+- The user selected V0.5.0 AI Backend System, V0.5.1 Unified Tool System, V0.5.2 Permission & Security System, V0.5.3 Memory Interface, and V0.5.4 Agent Orchestrator.
+- ORION defines a provider-neutral synchronous `AIBackend` protocol and an Ollama HTTP adapter in `core/ai_backend.py`. `core/ai.py` keeps `ask_ai(user_input, memory=None, profile=None)` as a streaming generator. Defaults remain Ollama, `gemma3:4b`, `num_ctx=8192`, and `num_predict=2048`, now in `config/ai.json`.
+- `core/tool_system.py`, `core/default_tools.py`, and `core/permission_system.py` define the ORION-owned structured tool boundary and approval policy. Agent calls are sequential and capped at five turns. Read-only allowlisted tools may run; app/file side effects require a one-time terminal `da` approval. Shell and arbitrary Python tools are denied. Replace/delete remain on existing File Control confirmation routes.
+- `core/memory_interface.py` retains JSON conversation history and provides bounded Markdown fact storage/search. Explicit `memoreaza key = value` facts are mirrored to `D:\ORION\date_utilizator\ORION_Obsidian_Memory`; ordinary conversation is not automatically copied there. The folder is created only when a fact is saved.
+- `main.py` routes only unhandled conversational input through the ORION agent loop. Deterministic commands, App Control, File Control, web/weather, profile, and voice paths remain in place.
+- Evidence level: source changes were applied to `D:\ORION`; static Python syntax and JSON parsing succeeded on the staged source. Runtime behavior was not tested. The user instructed that ORION must not be started during this work. No OpenJarvis package was installed or imported, no model was downloaded, and no new Python dependency was added.
+
 ## V0.3.1 implementation — 2026-10-08
 
 - Added `core/web_search.py`, which requests DuckDuckGo's public HTML results page using the existing `requests` dependency. No API key or package installation is needed.
