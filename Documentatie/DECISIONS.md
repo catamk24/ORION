@@ -101,3 +101,11 @@ Record accepted project choices here. Keep proposals in the context or roadmap u
 - **Effect:** Obsidian is the sole ongoing conversation/profile memory store; no Obsidian plugin or API is required.
 
 - **Superseded in V0.6:** the optional ORION OpenJarvis adapter/configuration and JSON-backed conversation/profile persistence were removed from the active application. The external isolated OpenJarvis install is unchanged.
+
+## D-014 — Dezactivarea implicită a uneltelor agentului pentru modelul curent
+
+- **Status:** Acceptat și implementat (2026-12-04).
+- **Decizie:** agent_tools_enabled este false în configurația implicită. ORION trimite conversațiile normale către ask_ai fără scheme de unelte; uneltele agentului se activează doar explicit, după configurarea unui model compatibil.
+- **Rațiune:** Ollama a răspuns HTTP 400 la cererile cu schemele ORION și a raportat că gemma3:4b nu suportă tools; conversația simplă fără unelte a răspuns HTTP 200.
+- **Compromis:** Conversația implicită nu poate solicita autonom unelte. Comenzile locale deterministe rămân rutate de dispatcher, iar funcțiile agentului și aprobările sunt păstrate pentru un model compatibil.
+- **Efect:** Conversația standard cu Gemma funcționează fără schema de tool calling; noul model și ruta agentului trebuie validate înainte de activare.

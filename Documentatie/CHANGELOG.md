@@ -2,7 +2,7 @@
 
 - Conversațiile obișnuite folosesc Ollama fără definițiile uneltelor; `gemma3:4b` nu acceptă tool calling. Apelurile agentului rămân dezactivate implicit prin `agent_tools_enabled`.
 - Adăugată rutarea locală pentru întrebările despre versiunea ORION.
-- Logul utilizatorului confirmă răspunsuri Ollama, versiune locală, salvarea/regăsirea unui fapt Obsidian în aceeași sesiune, transcriere Whisper, răspuns Piper și revenirea la tastatură. Persistența după repornire și actualizările profilului nu au fost verificate.
+- Logul utilizatorului confirmă conversația Ollama, versiunea locală, transcrierea Whisper, răspunsul Piper și revenirea la tastatură. Comanda de fapt folosită avea o cheie cu mai multe cuvinte, pe care parserul local nu o acceptă; răspunsul natural al modelului nu confirmă salvarea. Salvarea explicită, regăsirea după repornire și profilul rămân neverificate.
 - Extinsă comanda Spotify pentru forma `Caută pe Spotify [artist/titlu]`; redarea rămâne manuală.
 - Oprită imprimarea propozițiilor din firul Piper în timpul fluxului text, pentru a evita suprapunerea observată în transcript.
 - Întărit promptul de capabilități și rezumarea căutării web: fără afirmații de „știri recente” pentru căutări generale, domeniul este folosit când lipsește sursa, iar URL-urile și relevanța trebuie păstrate.

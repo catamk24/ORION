@@ -79,7 +79,7 @@ Label facts by evidence and date. Do not present plans or historical test report
 ## V0.6+ follow-up from user session (2026-12-04)
 
 - The user confirmed normal Ollama conversation and local version lookup after disabling agent tool schemas for `gemma3:4b`.
-- The supplied session saved and retrieved an explicit Obsidian fact within one session; cross-restart persistence and profile updates were not checked.
+- The supplied session used a multiword fact key that the local parser does not accept. The natural-language AI reply sounded successful, but it does not confirm that an Obsidian fact was saved; explicit saving/retrieval, cross-restart persistence, and profile updates remain unverified.
 - Whisper transcribed Romanian speech, Piper spoke responses, and `mod tastatura` returned to keyboard. The transcript showed likely ASR misrecognitions and interleaved Piper console text.
 - `Caută pe Spotify Imagine Dragons` did not enter the Spotify handler in that session and was summarized as web results. Spotify route/playback still need manual verification.
 - Agent tool calls remain config-gated and disabled by default; `gemma3:4b` rejects tool schemas.
