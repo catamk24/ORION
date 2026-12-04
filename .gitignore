@@ -20,4 +20,9 @@ Documentatie/ORION_v0.2_documentatie.pdf
 Documentatie/ORION_v0.2_rezumat.pdf
 Documentatie/ORION_v0.3_documentatie.pdf
 Documentatie/ORION_v0.3_rezumat.pdf
-date_utilizator/
+# Local user data except the ORION Obsidian vault
+date_utilizator/*
+!date_utilizator/ORION_Obsidian_Memory/
+
+# Local Obsidian desktop application; keep the installation on disk
+/Obsidian/
