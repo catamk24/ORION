@@ -1,3 +1,13 @@
+## 2026-12-04 — V0.6+ conversație, Spotify și verificare vocală
+
+- Conversațiile obișnuite folosesc Ollama fără definițiile uneltelor; `gemma3:4b` nu acceptă tool calling. Apelurile agentului rămân dezactivate implicit prin `agent_tools_enabled`.
+- Adăugată rutarea locală pentru întrebările despre versiunea ORION.
+- Logul utilizatorului confirmă răspunsuri Ollama, versiune locală, salvarea/regăsirea unui fapt Obsidian în aceeași sesiune, transcriere Whisper, răspuns Piper și revenirea la tastatură. Persistența după repornire și actualizările profilului nu au fost verificate.
+- Extinsă comanda Spotify pentru forma `Caută pe Spotify [artist/titlu]`; redarea rămâne manuală.
+- Oprită imprimarea propozițiilor din firul Piper în timpul fluxului text, pentru a evita suprapunerea observată în transcript.
+- Întărit promptul de capabilități și rezumarea căutării web: fără afirmații de „știri recente” pentru căutări generale, domeniul este folosit când lipsește sursa, iar URL-urile și relevanța trebuie păstrate.
+- ORION nu a fost repornit după aceste modificări și nu au fost rulate teste automate; validarea manuală Spotify și testele de persistență rămân în așteptare.
+
 # Changelog ORION
 
 ## 2026-11-26 - V0.6 memory and cleanup (runtime validation pending)

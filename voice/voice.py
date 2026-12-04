@@ -18,11 +18,12 @@ class VoiceOutput:
         print("Se incarca vocea ORION...")
         self.voice = PiperVoice.load(str(model_path))
 
-    def speak(self, text):
+    def speak(self, text, *, announce=True):
         if not text.strip():
             return
 
-        print(f"ORION voce: {text}")
+        if announce:
+            print(f"ORION voce: {text}")
         for chunk in self.voice.synthesize(text.strip()):
             sd.play(chunk.audio_float_array, samplerate=chunk.sample_rate, blocking=True)
 
@@ -45,7 +46,7 @@ class SentenceSpeaker:
             try:
                 if item is None:
                     return
-                self.voice_output.speak(item)
+                self.voice_output.speak(item, announce=False)
             except Exception as error:
                 from core.debug import debug_print
 

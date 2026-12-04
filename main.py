@@ -1,5 +1,7 @@
 from core.commands import process_command
 from core.agent_orchestrator import run_agent
+from core.ai import ask_ai
+from core.ai_config import load_ai_config
 from core.memory import load_memory, add_message
 from core.profile import load_profile
 from whisper.voice_input import VoiceInput
@@ -147,12 +149,27 @@ while True:
                     f"{msg['content'][:150]!r}"
                 )
 
-            for chunk in run_agent(
-                user_input,
-                memory[:-1][-8:],
-                profile,
-                approval_callback=approve_agent_action,
-            ):
+            try:
+                agent_tools_enabled = load_ai_config()["agent_tools_enabled"]
+            except (OSError, TypeError, ValueError) as error:
+                debug_print(f"[AI CONFIG] {type(error).__name__}: {error!r}")
+                agent_tools_enabled = False
+
+            if agent_tools_enabled:
+                response_stream = run_agent(
+                    user_input,
+                    memory[:-1][-8:],
+                    profile,
+                    approval_callback=approve_agent_action,
+                )
+            else:
+                response_stream = ask_ai(
+                    user_input,
+                    memory=memory[:-1][-8:],
+                    profile=profile,
+                )
+
+            for chunk in response_stream:
                 print(chunk, end="", flush=True)
                 answer_parts.append(chunk)
                 if sentence_speaker is not None:

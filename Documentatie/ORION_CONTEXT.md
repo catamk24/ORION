@@ -75,3 +75,12 @@ Label facts by evidence and date. Do not present plans or historical test report
 - `core/memory_interface.py` stores all new user/assistant messages in daily categorized Markdown notes, reads recent context from those notes, searches the complete Markdown vault, stores explicit facts in `Memories/`, and stores the profile in `Personal/Profile.md`.
 - The one-time importer was run against current data: 200 legacy messages and a 4-field profile are in the vault, and `.orion-legacy-imported` prevents future reads. Both JSON originals remain untouched and `memory.json` remains protected in File Control.
 - Categories are assigned with Romanian keyword rules; misclassified daily notes can be moved in Obsidian. The migration action was executed and the vault reports 200 recent messages and four profile fields. Static syntax/config checks passed; ORION itself and new-turn end-to-end behavior were not manually validated.
+
+## V0.6+ follow-up from user session (2026-12-04)
+
+- The user confirmed normal Ollama conversation and local version lookup after disabling agent tool schemas for `gemma3:4b`.
+- The supplied session saved and retrieved an explicit Obsidian fact within one session; cross-restart persistence and profile updates were not checked.
+- Whisper transcribed Romanian speech, Piper spoke responses, and `mod tastatura` returned to keyboard. The transcript showed likely ASR misrecognitions and interleaved Piper console text.
+- `Caută pe Spotify Imagine Dragons` did not enter the Spotify handler in that session and was summarized as web results. Spotify route/playback still need manual verification.
+- Agent tool calls remain config-gated and disabled by default; `gemma3:4b` rejects tool schemas.
+- The V0.6+ follow-up accepts `Caută pe Spotify [artist/titlu]`, suppresses Piper sentence announcements during streamed terminal output, and instructs the model to describe actual capabilities and preserve source URLs. These changes have not been runtime-tested.

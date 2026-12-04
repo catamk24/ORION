@@ -32,8 +32,10 @@ All V0.5 entries above describe implementation recorded in the repository; runti
 - [x] Load recent conversation context, search memory notes, and store explicit facts/profile data from Obsidian.
 - [x] Import existing `memory.json` and `profile.json` once on first vault initialization; retain both files untouched as backups and do not use them afterward.
 - [x] Import the current 200-message history and 4-field profile into the vault once; preserve the JSON files and create the import marker.
-- [ ] Manually validate new categorized transcript writes, recent-context loading, memory search, and profile updates inside a full ORION session.
-- [ ] Manually validate existing voice/Piper and Spotify search flows; Spotify playback remains unimplemented.
+- [x] User manually validated normal Ollama conversation, the local version response, explicit Obsidian fact saving/retrieval in one session, Whisper transcription, Piper speech, and switching back to keyboard (2026-12-04).
+- [ ] Validate Obsidian writes and retrieval across an ORION restart, category placement, and profile updates.
+- [ ] Validate the `Caută pe Spotify Imagine Dragons` route; Spotify playback remains unimplemented.
+- [ ] Review Romanian transcription accuracy in varied speaking conditions; the supplied session contained likely misrecognitions (`Nu-mi duc!`, `E total regular`).
 
 Categories are assigned by lightweight Romanian keyword rules with ordinary conversation as the fallback. A user may move or edit a note in Obsidian if the automatic category is inaccurate.
 

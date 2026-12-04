@@ -16,6 +16,7 @@ CONFIG_PATH = Path(
 ).expanduser()
 DEFAULT_AI_CONFIG: dict[str, Any] = {
     "provider": "ollama",
+    "agent_tools_enabled": False,
     "model": "gemma3:4b",
     "host": "http://localhost:11434",
     "connect_timeout_seconds": 10,
@@ -39,6 +40,8 @@ def load_ai_config() -> dict[str, Any]:
 
     config = dict(DEFAULT_AI_CONFIG)
     config.update(stored)
+    if not isinstance(config.get("agent_tools_enabled"), bool):
+        raise ValueError("agent_tools_enabled must be true or false.")
     options = config.get("options")
     if not isinstance(options, dict):
         raise ValueError("Câmpul options din configurarea AI trebuie să fie un obiect.")

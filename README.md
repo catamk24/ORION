@@ -29,7 +29,15 @@ Python, Ollama, Local LLMs, Faster-Whisper, Piper TTS, Git
 | v0.4.2 | File control and safety mechanisms |
 | v0.5.0–v0.5.4 | Provider-neutral AI backend, structured tools, permissions, Obsidian Markdown memory, and a bounded agent loop |
 
-V0.5 remains subject to the historical validation notes in the roadmap. The current V0.6 implementation has passed static syntax and configuration checks only; it has not been run manually.
+V0.5 remains subject to the historical validation notes in the roadmap. The user manually exercised ordinary Ollama conversation, local version lookup, Obsidian fact save/retrieval, and the Whisper/Piper voice loop for the current V0.6 code. Persistence across restart, profile updates, and Spotify search still need separate validation.
+
+## Conversație AI și apeluri de unelte
+
+Implicit, ORION trimite conversațiile către Ollama fără definițiile uneltelor agentului, pentru compatibilitate cu modelul configurat `gemma3:4b`. Comenzile locale rămân active. Întrebările `Ce versiune are ORION?`, `Care este versiunea ORION?` și `Ce versiune are proiectul?` citesc versiunea din `project_state.json`.
+
+Apelurile agentului pot fi activate explicit prin setarea `agent_tools_enabled` din `config/ai.json`. Activeaz-o numai dacă modelul configurat acceptă unelte; `gemma3:4b` instalat în configurația curentă nu le acceptă.
+
+Manual: `Ce versiune are ORION?` trebuie să răspundă local `Versiunea curentă este V0.6.0.`; `Salut, spune-mi pe scurt ce poți face.` trebuie să primească un răspuns Ollama fără eroarea HTTP 400. Pentru Spotify, `Caută pe Spotify Imagine Dragons` trebuie să deschidă căutarea Spotify și să ceară selectarea manuală; nu pornește redarea. Pentru voce, testează `/voice`, spune o propoziție, apoi `mod tastatura`; verifică transcrierea, răspunsul vorbit și ieșirea textului fără suprapunere.
 
 ## Current architecture
 

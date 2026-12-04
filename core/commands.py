@@ -5,10 +5,12 @@ import re
 from ddgs.exceptions import DDGSException
 from core.profile import load_profile, update_profile
 from core.web_search import search_web, search_news
-from core.ai import ask_ai
-import requests
-from core.weather import get_weather
 import unicodedata
+from urllib.parse import urlparse
+
+import requests
+from core.ai import ask_ai
+from core.weather import get_weather
 from core.project_state import load_project_state
 from core.app_control import (
     open_app, close_app, check_app_running, find_app,
@@ -131,6 +133,9 @@ def answer_project_question(command):
         "versiunea curenta",
         "versiunea actuala",
         "ce versiune este proiectul",
+        "ce versiune are orion",
+        "ce versiune are proiectul",
+        "care este versiunea orion",
     )):
         value = state.get("current_version")
         return f"Versiunea curentă este {value}." if value else (
@@ -290,6 +295,12 @@ def process_command(user_input, on_chunk=None):
         spotify_match = re.fullmatch(
             r"(?:orion\s+)?deschide\s+spotify\s+si\s+"
             r"(?:porneste|pune|cauta)\s+(?:melodia|piesa|muzica)\s+(.+)",
+            spotify_command,
+        )
+    if not spotify_match:
+        spotify_match = re.fullmatch(
+            r"(?:orion\s+)?(?:te rog\s+)?(?:cauta(?:-mi)?|search)\s+"
+            r"(?:pe\s+|on\s+)?spotify\s+(.+)",
             spotify_command,
         )
     if spotify_match:
@@ -631,7 +642,7 @@ def process_command(user_input, on_chunk=None):
         results = results[:5]
         search_context = "\n\n".join(
             f"Titlu: {result['title']}\n"
-            f"Sursă: {result.get('source') or 'Necunoscută'}\n"
+            f"Sursă: {result.get('source') or urlparse(result['url']).hostname or 'Nedisponibilă'}\n"
             f"Data publicării: {result.get('published') or 'Nedisponibilă'}\n"
             f"Fragment: {result['snippet']}\n"
             f"URL: {result['url']}"
@@ -647,6 +658,10 @@ Rezultate web:
 {search_context}
 
 Reguli:
+- Nu numi rezultatele știri decât dacă întrebarea cere explicit știri.
+- Nu spune că rezultatele sunt cele mai recente fără date care susțin afirmația.
+- Pentru fiecare rezultat, include titlul și URL-ul furnizat; folosește domeniul ca sursă dacă publicația lipsește.
+- Dacă rezultatele nu răspund direct la întrebare sau sunt doar parțial relevante, spune asta clar.
 - Pentru știri, prezintă maximum 5 articole relevante.
 - Pentru fiecare articol, folosește titlul, publicația, data și fragmentul
   furnizate în rezultate.
